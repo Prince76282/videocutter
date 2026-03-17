@@ -1,0 +1,657 @@
+
+<style>
+
+
+/* ===== RESET ===== */
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+  transition: all 0.25s ease;
+}
+
+/* ===== BODY ===== */
+body {
+  background: #ffffff;
+  color: #111;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===== WRAP ===== */
+.wrap { 
+  padding: 1.5rem 0; 
+}
+
+/* ===== CARD ===== */
+.card { 
+  background: #ffffff; 
+  border: 1px solid #e5e7eb; 
+  border-radius: 12px; 
+  padding: 1.25rem; 
+  margin-bottom: 1rem; 
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.card:hover {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+/* ===== TITLE ===== */
+.title { 
+  font-size: 17px; 
+  font-weight: 600; 
+  color: #111; 
+  margin-bottom: 1rem; 
+}
+
+/* ===== BADGES ===== */
+.badge { 
+  display: inline-flex; 
+  align-items: center; 
+  font-size: 11px; 
+  padding: 2px 8px; 
+  border-radius: 99px; 
+  margin-left: 6px; 
+  font-weight: 500;
+}
+
+.b-mkv { background:#EEEDFE; color:#3C3489; }
+.b-hevc { background:#E1F5EE; color:#085041; }
+.b-hdr { background:#FAEEDA; color:#633806; }
+.b-dual { background:#FAECE7; color:#712B13; }
+
+/* ===== DROP ZONE ===== */
+.drop-zone { 
+  border: 2px dashed #d1d5db; 
+  border-radius: 12px; 
+  padding: 2rem 1rem; 
+  text-align: center; 
+  cursor: pointer; 
+  background: #fafafa;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over { 
+  background: #f3f4f6; 
+  border-color: #000;
+}
+
+.drop-zone input { display:none; }
+
+/* ICON */
+.dz-icon { 
+  width:36px;
+  height:36px;
+  margin:0 auto 10px;
+  background:#f3f4f6;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center; 
+}
+
+.dz-icon svg { 
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:#6b7280;
+  stroke-width:1.5; 
+}
+
+.dz-text { 
+  font-size:14px;
+  color:#374151; 
+}
+
+.dz-sub { 
+  font-size:12px;
+  color:#9ca3af;
+  margin-top:4px; 
+}
+
+/* ===== INFO GRID ===== */
+.info-grid { 
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(0,1fr));
+  gap:8px;
+  margin-bottom:1rem; 
+}
+
+.chip { 
+  background:#f3f4f6;
+  border-radius:8px;
+  padding:8px 12px; 
+}
+
+.chip-l { 
+  font-size:11px;
+  color:#9ca3af;
+  margin-bottom:2px; 
+}
+
+.chip-v { 
+  font-size:13px;
+  font-weight:500;
+  color:#111; 
+}
+
+/* ===== CONTROLS ===== */
+.ctrl-row { 
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+  flex-wrap:wrap; 
+}
+
+.ctrl-row label { 
+  font-size:13px;
+  color:#6b7280;
+  white-space:nowrap; 
+}
+
+.ctrl-row input[type=number],
+.ctrl-row input[type=text] { 
+  font-size:13px;
+  padding:6px 8px;
+  border:1px solid #d1d5db;
+  border-radius:8px;
+  background:#fff;
+  color:#111; 
+}
+
+.ctrl-row input:focus {
+  outline: none;
+  border-color: #000;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.1);
+}
+
+.ctrl-row input[type=number] { 
+  width:72px;
+  text-align:center; 
+}
+
+.ctrl-row input[type=text] { 
+  width:220px; 
+}
+
+/* ===== PREVIEW ===== */
+.preview-name { 
+  font-size:12px;
+  color:#6b7280;
+  margin-bottom:12px;
+  font-family:monospace; 
+}
+
+.preview-name span { 
+  color:#000; 
+}
+
+/* ===== SEGMENTS ===== */
+.seg-list { 
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  max-height:320px;
+  overflow-y:auto; 
+}
+
+.seg-row { 
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:#f9fafb;
+  border-radius:8px;
+  padding:9px 12px; 
+}
+
+.seg-row:hover {
+  background: #f3f4f6;
+  transform: translateX(3px);
+}
+
+.seg-n { 
+  font-size:12px;
+  font-weight:500;
+  color:#6b7280;
+  min-width:22px; 
+}
+
+.seg-fname { 
+  font-size:12px;
+  color:#111;
+  flex:1;
+  font-family:monospace;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap; 
+}
+
+.seg-t { 
+  font-size:11px;
+  color:#9ca3af;
+  white-space:nowrap; 
+}
+
+/* ===== STATUS PILLS ===== */
+.pill { 
+  font-size:11px;
+  padding:2px 8px;
+  border-radius:99px;
+  white-space:nowrap; 
+}
+
+.p-idle { background:#fff; border:1px solid #e5e7eb; color:#9ca3af; }
+.p-proc { background:#e0f2fe; color:#0369a1; }
+.p-done { background:#ecfdf5; color:#166534; }
+.p-err  { background:#fef2f2; color:#991b1b; }
+
+/* ===== DOWNLOAD BUTTON ===== */
+.dl-btn { 
+  font-size:11px;
+  padding:4px 10px;
+  border:1px solid #d1d5db;
+  border-radius:8px;
+  background:#fff;
+  color:#111;
+  cursor:pointer;
+}
+
+.dl-btn:hover { 
+  background:#f3f4f6; 
+}
+
+.dl-btn:disabled { 
+  opacity:.35;
+  cursor:default; 
+}
+
+/* ===== BUTTONS ===== */
+.btn-row { 
+  display:flex;
+  gap:8px;
+  margin-top:1rem;
+  flex-wrap:wrap; 
+}
+
+.btn { 
+  padding:8px 18px;
+  border:1px solid #d1d5db;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:500;
+  background:#fff;
+  color:#111;
+  cursor:pointer; 
+}
+
+.btn:hover { 
+  background:#f3f4f6; 
+}
+
+.btn-blue { 
+  background:#000;
+  color:#fff;
+  border:none; 
+}
+
+.btn-blue:hover { 
+  background:#111; 
+}
+
+/* ===== PROGRESS ===== */
+.pbar { 
+  height:3px;
+  background:#e5e7eb;
+  border-radius:99px;
+  margin-top:10px;
+  overflow:hidden; 
+}
+
+.pfill { 
+  height:100%;
+  background:#000;
+  border-radius:99px;
+}
+
+/* ===== NOTE / WARN ===== */
+.note { 
+  font-size:12px;
+  color:#9ca3af;
+  margin-top:10px;
+}
+
+.warn { 
+  background:#fff7ed;
+  border-radius:8px;
+  padding:10px 14px;
+  font-size:12px;
+  color:#92400e;
+  margin-bottom:1rem;
+  border-left:4px solid #f59e0b;
+}
+
+/* ===== FFMPEG BOX ===== */
+.ff-box { 
+  font-family:monospace;
+  font-size:12px;
+  color:#e5e7eb;
+  background:#111;
+  border-radius:8px;
+  padding:12px;
+  overflow-x:auto;
+}
+
+/* ===== COPY BUTTON ===== */
+.copy-btn { 
+  font-size:11px;
+  padding:4px 10px;
+  border:1px solid #d1d5db;
+  border-radius:8px;
+  background:#fff;
+  color:#111;
+  cursor:pointer;
+}
+
+.copy-btn:hover { 
+  background:#f3f4f6; 
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .ctrl-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ctrl-row input {
+    width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .wrap {
+    padding: 1rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .seg-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dl-btn,
+  .btn {
+    width: 100%;
+  }
+
+  .btn-row {
+    flex-direction: column;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<div class="wrap">
+  <div class="card">
+    <div class="title">MKV splitter + auto rename
+      <span class="badge b-mkv">MKV</span>
+      <span class="badge b-hevc">HEVC</span>
+      <span class="badge b-hdr">HDR</span>
+      <span class="badge b-dual">Dual audio</span>
+    </div>
+
+    <div class="warn">Files split with <strong>stream copy</strong> — HEVC, HDR &amp; dual audio preserved. Browser saves as <code>.webm</code>; use FFmpeg tab for true <code>.mkv</code> output with numbered filenames.</div>
+
+    <div class="drop-zone" id="dz">
+      <input type="file" id="fi" accept=".mkv,.mp4,.webm,.mov,video/*">
+      <div class="dz-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M9 9l3 2 3-2"/></svg></div>
+      <div class="dz-text">Click or drop your MKV file here</div>
+      <div class="dz-sub">HEVC_HDRip_Dual_Audio_Hindi_or_English.mkv</div>
+    </div>
+
+    <div id="metaArea" style="display:none;margin-top:1rem;">
+      <div class="info-grid" id="infoGrid"></div>
+
+      <div class="ctrl-row">
+        <label>Segment length:</label>
+        <input type="number" id="segLen" value="60" min="5" max="7200">
+        <span style="font-size:13px;color:var(--color-text-tertiary);">seconds</span>
+      </div>
+
+      <div class="ctrl-row">
+        <label>Name pattern:</label>
+        <input type="text" id="namePat" value="{name}_part{n}" placeholder="{name}_part{n}">
+      </div>
+      <div class="preview-name" id="namePreview"></div>
+
+      <button class="btn" onclick="recalc()">Apply &amp; recalculate</button>
+      <video id="vid" style="display:none;" preload="auto"></video>
+    </div>
+  </div>
+
+  <div class="card" id="segsCard" style="display:none;">
+    <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px;" id="segsTitle">Segments</div>
+    <div class="seg-list" id="segList"></div>
+    <div class="btn-row">
+      <button class="btn btn-blue" id="processBtn" onclick="processAll()">Process &amp; download all</button>
+      <button class="btn" id="cancelBtn" style="display:none;" onclick="doCancel()">Cancel</button>
+      <button class="btn" onclick="showFF()">FFmpeg commands</button>
+    </div>
+    <div class="pbar" id="pbar" style="display:none;"><div class="pfill" id="pfill" style="width:0%"></div></div>
+    <div class="note">Each segment is extracted in real time in your browser. Large files take longer — use FFmpeg for speed.</div>
+  </div>
+
+  <div class="card" id="ffCard" style="display:none;">
+    <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px;">FFmpeg commands — numbered filenames</div>
+    <div class="ff-box" id="ffBox"></div>
+    <button class="copy-btn" onclick="copyFF()">Copy all commands</button>
+    <div class="note" style="margin-top:8px;"><code>-c copy -map 0</code> = no re-encoding, all streams kept. Install FFmpeg at ffmpeg.org</div>
+  </div>
+</div>
+
+<script>
+let vFile=null, vDur=0, segs=[], cancelled=false;
+
+const dz=document.getElementById('dz'), fi=document.getElementById('fi');
+dz.addEventListener('click',()=>fi.click());
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag-over');});
+dz.addEventListener('dragleave',()=>dz.classList.remove('drag-over'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag-over');if(e.dataTransfer.files[0])load(e.dataTransfer.files[0]);});
+fi.addEventListener('change',()=>{if(fi.files[0])load(fi.files[0]);});
+
+document.getElementById('namePat').addEventListener('input', updatePreview);
+document.getElementById('segLen').addEventListener('input', updatePreview);
+
+function load(f) {
+  vFile=f;
+  const vid=document.getElementById('vid');
+  vid.src=URL.createObjectURL(f);
+  vid.onloadedmetadata=()=>{
+    vDur=vid.duration;
+    const ig=document.getElementById('infoGrid');
+    const nm=f.name.length>32?f.name.slice(0,30)+'…':f.name;
+    ig.innerHTML=`
+      <div class="chip"><div class="chip-l">File</div><div class="chip-v" style="font-size:11px;">${nm}</div></div>
+      <div class="chip"><div class="chip-l">Size</div><div class="chip-v">${(f.size/1024/1024).toFixed(1)} MB</div></div>
+      <div class="chip"><div class="chip-l">Duration</div><div class="chip-v">${fmt(vDur)}</div></div>
+      <div class="chip"><div class="chip-l">Format</div><div class="chip-v">MKV/HEVC</div></div>
+    `;
+    document.getElementById('namePat').value = '{n}';
+    document.getElementById('metaArea').style.display='block';
+    updatePreview();
+    recalc();
+  };
+}
+
+function baseName() {
+  return vFile ? vFile.name.replace(/\.[^.]+$/,'') : 'HEVC_HDRip_Dual_Audio_Hindi_or_English';
+}
+
+function buildName(n, ext) {
+  const pat = document.getElementById('namePat').value || '{name}_part{n}';
+  const total = segs.length || Math.ceil(vDur / (parseInt(document.getElementById('segLen').value)||60));
+  const padded = String(n).padStart(String(total).length, '0');
+  return pat
+    .replace('{name}', baseName())
+    .replace('{n}', padded)
+    .replace('{N}', n)
+    .replace('{total}', total)
+    + '.' + ext;
+}
+
+function updatePreview() {
+  const len = parseInt(document.getElementById('segLen').value)||60;
+  const total = vDur ? Math.ceil(vDur/len) : '?';
+  const ex1 = buildName(1, 'mkv');
+  const ex2 = buildName(2, 'mkv');
+  const exLast = total !== '?' ? buildName(total, 'mkv') : '…';
+  document.getElementById('namePreview').innerHTML =
+    `Preview: <span>${ex1}</span>, <span>${ex2}</span>, … <span>${exLast}</span>`;
+}
+
+function recalc() {
+  const len=parseInt(document.getElementById('segLen').value)||60;
+  segs=[];
+  let t=0,i=1;
+  while(t<vDur){segs.push({i,start:t,end:Math.min(t+len,vDur),status:'idle',blob:null});t+=len;i++;}
+  document.getElementById('segsTitle').textContent=`Segments — ${segs.length} parts`;
+  updatePreview();
+  renderSegs();
+  document.getElementById('segsCard').style.display='block';
+  document.getElementById('ffCard').style.display='none';
+  document.getElementById('pbar').style.display='none';
+  document.getElementById('pfill').style.width='0%';
+  document.getElementById('processBtn').disabled=false;
+  document.getElementById('cancelBtn').style.display='none';
+}
+
+function fmt(s){
+  s=Math.round(s);
+  const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;
+  if(h)return`${h}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+  return`${m}:${String(sec).padStart(2,'0')}`;
+}
+
+function renderSegs(){
+  document.getElementById('segList').innerHTML=segs.map((s,idx)=>{
+    const fn=buildName(s.i,'webm');
+    return`<div class="seg-row">
+      <span class="seg-n">#${s.i}</span>
+      <span class="seg-fname" title="${fn}">${fn}</span>
+      <span class="seg-t">${fmt(s.start)}→${fmt(s.end)}</span>
+      <span class="pill ${s.status==='idle'?'p-idle':s.status==='processing'?'p-proc':s.status==='done'?'p-done':'p-err'}" id="sp-${idx}">${s.status==='idle'?'waiting':s.status==='processing'?'processing…':s.status==='done'?'ready':'error'}</span>
+      <button class="dl-btn" id="db-${idx}" onclick="dlSeg(${idx})" ${s.blob?'':'disabled'}>Download</button>
+    </div>`;
+  }).join('');
+}
+
+function updSeg(idx){
+  const s=segs[idx];
+  const sp=document.getElementById(`sp-${idx}`);
+  const db=document.getElementById(`db-${idx}`);
+  if(sp){sp.className='pill '+(s.status==='idle'?'p-idle':s.status==='processing'?'p-proc':s.status==='done'?'p-done':'p-err');sp.textContent=s.status==='idle'?'waiting':s.status==='processing'?'processing…':s.status==='done'?'ready':'error';}
+  if(db)db.disabled=!s.blob;
+}
+
+async function processAll(){
+  cancelled=false;
+  document.getElementById('processBtn').disabled=true;
+  document.getElementById('cancelBtn').style.display='inline-block';
+  document.getElementById('pbar').style.display='block';
+  segs.forEach((s,i)=>{s.status='idle';s.blob=null;});
+  renderSegs();
+  for(let i=0;i<segs.length;i++){
+    if(cancelled)break;
+    segs[i].status='processing';updSeg(i);
+    document.getElementById('pfill').style.width=Math.round((i/segs.length)*100)+'%';
+    try{segs[i].blob=await sliceSeg(segs[i]);segs[i].status='done';}
+    catch(e){segs[i].status='error';}
+    updSeg(i);
+  }
+  document.getElementById('pfill').style.width='100%';
+  document.getElementById('cancelBtn').style.display='none';
+  document.getElementById('processBtn').disabled=false;
+}
+
+function doCancel(){cancelled=true;}
+
+function sliceSeg(seg){
+  return new Promise((res,rej)=>{
+    const vid=document.createElement('video');
+    vid.src=URL.createObjectURL(vFile);
+    vid.muted=true;vid.currentTime=seg.start;
+    vid.onloadedmetadata=()=>{
+      try{
+        const mime=getBestMime();
+        if(!mime){rej(new Error('no codec'));return;}
+        const stream=vid.captureStream?vid.captureStream():vid.mozCaptureStream?vid.mozCaptureStream():null;
+        if(!stream){rej(new Error('captureStream not supported'));return;}
+        const rec=new MediaRecorder(stream,{mimeType:mime});
+        const chunks=[];
+        rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+        rec.onstop=()=>res(new Blob(chunks,{type:mime}));
+        rec.start(500);vid.play();
+        const dur=seg.end-seg.start;let elapsed=0;
+        const iv=setInterval(()=>{
+          elapsed+=0.3;
+          if(elapsed>=dur||cancelled){clearInterval(iv);rec.stop();vid.pause();stream.getTracks().forEach(t=>t.stop());}
+        },300);
+      }catch(e){rej(e);}
+    };
+    vid.onerror=rej;
+  });
+}
+
+function getBestMime(){
+  const types=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  for(const t of types)if(MediaRecorder.isTypeSupported(t))return t;
+  return null;
+}
+
+function dlSeg(idx){
+  const s=segs[idx];if(!s.blob)return;
+  const fn=buildName(s.i,'webm');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(s.blob);
+  a.download=fn;a.click();
+}
+
+function showFF(){
+  const len=parseInt(document.getElementById('segLen').value)||60;
+  const fname=vFile?vFile.name:'HEVC_HDRip_Dual_Audio_Hindi_or_English.mkv';
+  let cmds=`# FFmpeg split — stream copy, numbered filenames\n# -c copy -map 0 = keep HEVC + HDR + all audio tracks\n\n`;
+  segs.forEach(s=>{
+    const fn=buildName(s.i,'mkv');
+    cmds+=`ffmpeg -ss ${s.start.toFixed(0)} -i "${fname}" -t ${(s.end-s.start).toFixed(0)} -c copy -map 0 "${fn}"\n`;
+  });
+  cmds+=`\n# Bash loop (Linux/Mac):\nfor i in $(seq 1 ${segs.length}); do\n  ss=$(( (i-1)*${len} ))\n  ffmpeg -ss $ss -i "${fname}" -t ${len} -c copy -map 0 "${buildName('$i','mkv').replace('$i','$i')}"\ndone`;
+  document.getElementById('ffBox').textContent=cmds;
+  document.getElementById('ffCard').style.display='block';
+  document.getElementById('ffCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function copyFF(){
+  const txt=document.getElementById('ffBox').textContent;
+  navigator.clipboard.writeText(txt).then(()=>{
+    const btn=event.target;btn.textContent='Copied!';
+    setTimeout(()=>btn.textContent='Copy all commands',1500);
+  });
+}
+</script>
